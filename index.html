@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fc">
+<title>دوئل | انتخاب با توئه</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#f7f8fc;--paper:#fff;--ink:#202438;--muted:#858ba0;--line:#eceef5;--primary:#6658e8;--primary2:#8b7cf6;--soft:#f0eeff;--green:#18a979;--shadow:0 18px 55px rgba(38,43,80,.08)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 0%,#eeedff 0,transparent 28%),radial-gradient(circle at 100% 30%,#eaf8f5 0,transparent 25%),var(--bg);font-family:Vazirmatn,system-ui,sans-serif;color:var(--ink)}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.wrap{max-width:1160px;margin:auto;padding:0 22px}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e9eaf1;background:#ffffffb8;backdrop-filter:blur(18px);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:22px;letter-spacing:-.6px}.logo{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,var(--primary),#a99eff);display:grid;place-items:center;color:white;font-size:21px;box-shadow:0 8px 18px #7668e944}
+nav{display:flex;gap:8px;align-items:center}.navbtn{padding:10px 15px;border-radius:12px;background:transparent;color:#666d82;font-weight:700}.navbtn.active,.navbtn:hover{background:var(--soft);color:var(--primary)}
+.btn{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;padding:12px 19px;border-radius:13px;font-weight:800;box-shadow:0 8px 20px #7668e933;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px #7668e944}.btn.light{background:var(--soft);color:var(--primary);box-shadow:none}.btn.outline{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.hero{padding:58px 0 30px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid #e7e3ff;background:#fff;border-radius:99px;color:var(--primary);font-size:12px;font-weight:800}.dot{width:7px;height:7px;background:#27bf8a;border-radius:50%;box-shadow:0 0 0 4px #27bf8a20}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.35;margin:17px 0 10px;font-weight:900;letter-spacing:-1.5px}h1 span{color:var(--primary)}.hero p{color:var(--muted);margin:0 auto;max-width:590px;line-height:2;font-size:15px}
+.stats{display:flex;justify-content:center;gap:12px;margin-top:25px;flex-wrap:wrap}.stat{background:#ffffffc9;border:1px solid var(--line);border-radius:13px;padding:10px 17px;min-width:118px}.stat b{display:block;font-size:18px}.stat small{color:var(--muted);font-size:11px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:26px 0 17px;flex-wrap:wrap}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab{padding:9px 14px;border-radius:11px;background:#fff;border:1px solid var(--line);color:#73798c;font-size:13px;font-weight:700}.tab.active{background:var(--soft);border-color:#dfdbff;color:var(--primary)}
+.search{position:relative;min-width:min(100%,260px)}.search input{width:100%;padding:11px 40px 11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none}.search:before{content:'⌕';position:absolute;right:14px;top:3px;font-size:24px;color:#a2a6b6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-bottom:70px}
+.poll{background:var(--paper);border:1px solid #eceef5;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);transition:.25s}.poll:hover{transform:translateY(-4px);box-shadow:0 24px 60px #282d5015}.polltop{padding:19px 20px 13px;display:flex;justify-content:space-between;align-items:center;gap:10px}.category{font-size:11px;color:var(--primary);background:var(--soft);padding:6px 10px;border-radius:8px;font-weight:800}.polltop small{color:#a1a5b3;font-size:11px}.question{font-size:18px;font-weight:900;padding:0 20px 15px;line-height:1.7}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}.choice{position:relative;border-radius:15px;overflow:hidden;background:#f1f2f7;min-width:0;border:2px solid transparent;transition:.2s}.choice img{display:block;width:100%;height:210px;object-fit:cover;transition:.35s}.choice:hover img{transform:scale(1.04)}.choice.selected{border-color:var(--primary)}.choice button{position:absolute;inset:0;width:100%;background:linear-gradient(0deg,#101323a8,transparent 55%);display:flex;align-items:flex-end;justify-content:space-between;padding:13px;color:#fff;text-align:right;font-weight:800}.choice button span{font-size:13px}.check{width:24px;height:24px;border-radius:50%;border:1px solid #ffffffb5;display:grid;place-items:center;background:#ffffff25}.choice.selected .check{background:var(--primary);border-color:var(--primary)}
+.pollfoot{padding:14px 19px 18px}.meta{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:12px}.votehint{font-size:12px;color:#8b90a2}.resultbar{height:7px;background:#eff0f6;border-radius:99px;overflow:hidden;margin:7px 0 4px}.resultbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary),#a69bff)}.resultrow{display:flex;justify-content:space-between;font-size:11px;color:#777e91}.resultrow b{color:var(--ink)}.pollactions{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.voteBtn{padding:10px 15px;border-radius:11px;background:var(--primary);color:#fff;font-weight:800;font-size:12px}.voteBtn:disabled{opacity:.55;cursor:not-allowed}.linkbtn{background:none;color:#888da0;font-size:12px}
+.empty{grid-column:1/-1;text-align:center;background:#fff;border:1px dashed #dfe1eb;border-radius:20px;padding:55px 20px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:25px 0;color:#9a9eae;font-size:12px;text-align:center}
+.modalback{position:fixed;inset:0;background:#20243c77;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px;z-index:30}.modalback.show{display:flex}.modal{background:#fff;width:min(590px,100%);max-height:90vh;overflow:auto;border-radius:22px;padding:25px;box-shadow:0 30px 90px #11152d40}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal h2{margin:0;font-size:21px}.close{width:34px;height:34px;border-radius:10px;background:#f2f3f8;color:#777;font-size:20px}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid #e6e8f0;border-radius:11px;padding:12px;outline:none;background:#fcfcfe}.field input:focus,.field textarea:focus{border-color:#aaa0ff;box-shadow:0 0 0 3px #8173ee18}.field textarea{resize:vertical;min-height:75px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.help{font-size:11px;color:#999eae;margin-top:5px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#22263c;color:#fff;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:60;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){header{height:70px}.brand{font-size:19px}.navbtn{padding:8px 10px;font-size:12px}.hero{padding:43px 0 20px}.grid{grid-template-columns:1fr;gap:15px}.choice img{height:205px}.toolbar{align-items:stretch}.search{width:100%}.two{grid-template-columns:1fr}}
+@media(max-width:390px){.wrap{padding:0 13px}.choice img{height:165px}.question{font-size:16px}.polltop{padding:15px 15px 10px}.choices{padding:0 10px;gap:7px}}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+<div class="brand"><div class="logo">؟</div>دوئل<span style="color:var(--primary)">.</span></div>
+<nav><button class="navbtn active" id="homeNav" onclick="showHome()">نظرسنجی‌ها</button><button class="navbtn" onclick="openCreate()">ساخت نظرسنجی</button><button class="btn" onclick="openCreate()">＋ ایجاد نظرسنجی</button></nav>
+</div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow"><i class="dot"></i> انتخاب تو مهمه</div><h1>دو تصویر، یک انتخاب؛<br><span>نظرت رو ثبت کن!</span></h1><p>بین دو گزینه انتخاب کن، رأی بده و ببین بقیه چه نظری دارن. هر موضوعی که دوست داری به نظرسنجی تبدیل کن.</p>
+<div class="stats"><div class="stat"><b id="pollCount">۰</b><small>نظرسنجی فعال</small></div><div class="stat"><b id="voteCount">۰</b><small>رأی ثبت‌شده</small></div><div class="stat"><b>۱۰۰٪</b><small>انتخاب با شما</small></div></div></section>
+<div class="toolbar"><div class="tabs" id="tabs"><button class="tab active" data-cat="همه" onclick="setCategory('همه',this)">همه</button><button class="tab" data-cat="طبیعت" onclick="setCategory('طبیعت',this)">طبیعت</button><button class="tab" data-cat="استایل" onclick="setCategory('استایل',this)">استایل</button><button class="tab" data-cat="تکنولوژی" onclick="setCategory('تکنولوژی',this)">تکنولوژی</button><button class="tab" data-cat="سرگرمی" onclick="setCategory('سرگرمی',this)">سرگرمی</button><button class="tab" data-cat="سایر" onclick="setCategory('سایر',this)">سایر</button></div><div class="search"><input id="search" placeholder="جست‌وجوی نظرسنجی..." oninput="render()"></div></div>
+<section class="grid" id="pollGrid"></section>
+</main>
+<footer class="wrap">دوئل — یک انتخاب ساده، کلی سلیقه متفاوت <span style="color:var(--primary)">♥</span><br><span style="display:block;margin-top:7px">رأی‌ها روی همین دستگاه ذخیره می‌شوند</span></footer>
+<div class="modalback" id="createModal" onclick="if(event.target===this)closeCreate()"><div class="modal"><div class="modalhead"><h2>ساخت نظرسنجی جدید</h2><button class="close" onclick="closeCreate()">×</button></div>
+<div class="field"><label>سؤال نظرسنجی</label><input id="q" maxlength="100" placeholder="مثلاً کدوم منظره رو بیشتر دوست داری؟"></div>
+<div class="field"><label>دسته‌بندی</label><select id="cat"><option>سرگرمی</option><option>طبیعت</option><option>استایل</option><option>تکنولوژی</option><option>سایر</option></select></div>
+<div class="two"><div class="field"><label>عنوان گزینه اول</label><input id="a1" maxlength="35" placeholder="گزینه اول"></div><div class="field"><label>عنوان گزینه دوم</label><input id="a2" maxlength="35" placeholder="گزینه دوم"></div></div>
+<div class="two"><div class="field"><label>لینک عکس اول</label><input id="img1" type="url" placeholder="https://..."></div><div class="field"><label>لینک عکس دوم</label><input id="img2" type="url" placeholder="https://..."></div></div>
+<div class="help">می‌تونی لینک مستقیم عکس از اینترنت وارد کنی. برای نمونه از لینک‌های Unsplash استفاده کن.</div>
+<div class="field"><label>توضیح کوتاه (اختیاری)</label><textarea id="desc" maxlength="180" placeholder="چند کلمه درباره این نظرسنجی..."></textarea></div>
+<button class="btn" style="width:100%;margin-top:8px" onclick="createPoll()">انتشار نظرسنجی</button>
+</div></div><div class="toast" id="toast"></div>
+<script>
+const photo=(id,w=900)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
+const defaults=[
+{id:'p1',q:'برای یک سفر آرامش‌بخش کدوم مقصد رو انتخاب می‌کنی؟',cat:'طبیعت',a:['ساحل و دریا','کوهستان'],imgs:[photo('photo-1507525428034-b723cf961d3e'),photo('photo-1464822759023-fed622ff2c3b')],votes:[38,62],desc:''},
+{id:'p2',q:'کدوم استایل رو بیشتر می‌پسندی؟',cat:'استایل',a:['استایل مینیمال','استایل خیابانی'],imgs:[photo('photo-1483985988355-763728e1935b'),photo('photo-1529139574466-a303027c1d8b')],votes:[57,43],desc:''},
+{id:'p3',q:'برای ثبت لحظه‌ها کدوم قاب جذاب‌تره؟',cat:'سرگرمی',a:['غروب سینمایی','شب پرستاره'],imgs:[photo('photo-1472120435266-53107fd0c44a'),photo('photo-1470813740244-df37b8c1edcb')],votes:[71,29],desc:''},
+{id:'p4',q:'کدوم فضای کاری رو انتخاب می‌کنی؟',cat:'سایر',a:['میز کار روشن','فضای گرم و چوبی'],imgs:[photo('photo-1498050108023-c5249f4df085'),photo('photo-1497366754035-f200968a6e72')],votes:[64,36],desc:''},
+{id:'p5',q:'برای گوشی بعدی کدوم رنگ رو انتخاب می‌کنی؟',cat:'تکنولوژی',a:['مشکی کلاسیک','سفید مینیمال'],imgs:[photo('photo-1511707171634-5f897ff02aa9'),photo('photo-1592750475338-74b7b21085ab')],votes:[52,48],desc:''},
+{id:'p6',q:'کدوم فنجون قهوه بیشتر به دلت می‌شینه؟',cat:'سرگرمی',a:['لاته آرت','قهوه دمی'],imgs:[photo('photo-1461023058943-07fcbe16d735'),photo('photo-1495474472287-4d71bcdd2085')],votes:[45,55],desc:''}
+];
+let polls=JSON.parse(localStorage.getItem('doel_polls')||'null')||defaults;
+let voted=JSON.parse(localStorage.getItem('doel_voted')||'{}');
+let category='همه';
+function fa(n){return Number(n).toLocaleString('fa-IR')}
+function save(){localStorage.setItem('doel_polls',JSON.stringify(polls));localStorage.setItem('doel_voted',JSON.stringify(voted));}
+function setCategory(c,el){category=c;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.cat===c));render()}
+function render(){
+ const term=document.getElementById('search').value.trim().toLowerCase();
+ const list=polls.filter(p=>(category==='همه'||p.cat===category)&&(`${p.q} ${p.cat} ${p.a.join(' ')}`).toLowerCase().includes(term));
+ document.getElementById('pollCount').textContent=fa(polls.length);
+ document.getElementById('voteCount').textContent=fa(polls.reduce((s,p)=>s+p.votes.reduce((a,b)=>a+b,0),0));
+ const grid=document.getElementById('pollGrid');
+ if(!list.length){grid.innerHTML='<div class="empty"><div style="font-size:35px">⌕</div><b>چیزی پیدا نشد</b><p>عبارت دیگری جست‌وجو کن یا یک نظرسنجی جدید بساز</p></div>';return}
+ grid.innerHTML=list.map(p=>{
+  const total=p.votes[0]+p.votes[1],has=!!voted[p.id],r0=total?Math.round(p.votes[0]/total*100):0,r1=100-r0;
+  return `<article class="poll"><div class="polltop"><span class="category">${esc(p.cat)}</span><small>${has?'رأی شما ثبت شده':'نظرسنجی تصویری'}</small></div><div class="question">${esc(p.q)}</div>${p.desc?`<div style="padding:0 20px 12px;color:#9297a8;font-size:12px">${esc(p.desc)}</div>`:''}<div class="choices">${p.a.map((a,i)=>`<div class="choice ${has&&voted[p.id]===i?'selected':''}"><img src="${esc(p.imgs[i])}" alt="${esc(a)}" onerror="this.src='${photo('photo-1500530855697-b586d89ba3ee')}'"><button onclick="choose('${p.id}',${i})"><span>${esc(a)}</span><i class="check">${has&&voted[p.id]===i?'✓':''}</i></button></div>`).join('')}</div><div class="pollfoot"><div class="meta"><span>◉ ${fa(total)} رأی</span><span>${has?'نتایج زنده':'برای رأی دادن یک عکس را انتخاب کن'}</span></div>${has?`<div class="resultrow"><span>${esc(p.a[0])}</span><b>${fa(r0)}٪</b></div><div class="resultbar"><i style="width:${r0}%"></i></div><div class="resultrow"><span>${esc(p.a[1])}</span><b>${fa(r1)}٪</b></div><div class="resultbar"><i style="width:${r1}%"></i></div>`:''}<div class="pollactions"><span class="votehint">${has?'ممنون از مشارکتت 💜':'انتخابت رو ثبت کن'}</span><button class="voteBtn" onclick="choose('${p.id}',null)" ${has?'disabled':''}>${has?'ثبت شد':'ثبت رأی'}</button></div></div></article>`;
+ }).join('');
+}
+function choose(id,i){const p=polls.find(x=>x.id===id);if(!p)return;if(voted[id]!==undefined){toast('برای هر نظرسنجی فقط یک رأی می‌تونی ثبت کنی');return}if(i===null){toast('اول یکی از دو عکس رو انتخاب کن');return}p.votes[i]++;voted[id]=i;save();render();toast('رأی تو با موفقیت ثبت شد')}
+function openCreate(){document.getElementById('createModal').classList.add('show')}
+function closeCreate(){document.getElementById('createModal').classList.remove('show')}
+function createPoll(){
+ const q=document.getElementById('q').value.trim(),a1=document.getElementById('a1').value.trim(),a2=document.getElementById('a2').value.trim(),i1=document.getElementById('img1').value.trim(),i2=document.getElementById('img2').value.trim();
+ if(!q||!a1||!a2||!i1||!i2){toast('سؤال، عنوان دو گزینه و لینک هر دو عکس رو وارد کن');return}
+ try{new URL(i1);new URL(i2)}catch(e){toast('لینک عکس‌ها معتبر نیست');return}
+ if(!/^https?:/i.test(i1)||!/^https?:/i.test(i2)){toast('لینک عکس باید با https یا http شروع بشه');return}
+ polls.unshift({id:'p'+Date.now(),q,cat:document.getElementById('cat').value,a:[a1,a2],imgs:[i1,i2],votes:[0,0],desc:document.getElementById('desc').value.trim()});
+ save();closeCreate();['q','a1','a2','img1','img2','desc'].forEach(id=>document.getElementById(id).value='');category='همه';document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.cat==='همه'));render();window.scrollTo({top:400,behavior:'smooth'});toast('نظرسنجی جدید منتشر شد')}
+function showHome(){category='همه';document.getElementById('search').value='';document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.cat==='همه'));render();window.scrollTo({top:0,behavior:'smooth'})}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script>
+</body></html>
